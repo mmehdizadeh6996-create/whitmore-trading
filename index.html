@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whitmore Trading</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* layout: light brand header, deep-sea hero with live globe, distillation column as product navigator, tools, RFQ */
+:root{color-scheme:light;--navy:#0a1f4a;--deep:#050f29;--blue:#14508f;--gold:#c8942f;--gold2:#f3d58a;--paper:#fff;--mist:#eef2f8;--ink:#14213d;--soft:#53617f;--line:#d8dfeb;
+--fa:'Vazirmatn',Tahoma,sans-serif;--en:'Source Serif 4',Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fa);font-size:16px;line-height:1.9}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+[lang=en] h1,[lang=en] h2,[lang=en] h3{font-family:var(--en)}
+h1,h2,h3{margin:0;line-height:1.4;text-wrap:balance}h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:900;color:var(--navy)}
+p{margin:0}a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
+.bar{display:flex;align-items:center;gap:18px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;direction:ltr}.brand img{height:52px}
+.brand b{font-family:var(--en);font-size:1.45rem;color:var(--navy);display:block;line-height:1}
+.brand small{display:block;font-size:.68rem;letter-spacing:.38em;color:var(--gold);line-height:1.6}
+nav{display:flex;gap:22px;margin-inline-start:auto;font-size:.93rem;font-weight:500}nav a:hover{color:var(--gold)}
+.lang{border:1px solid var(--navy);background:none;color:var(--navy);border-radius:99px;padding:2px 14px;font-size:.85rem}
+.burger{display:none;border:0;background:none;font-size:1.5rem;color:var(--navy);padding:0 4px}
+.hero{background:radial-gradient(90% 120% at 20% 20%,#123a78,var(--navy) 40%,var(--deep));color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-block:56px}
+.hero>div>div{min-width:0}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.7rem);font-weight:900;line-height:1.35}
+.gold{background:linear-gradient(100deg,#b9832a,var(--gold2) 45%,#c8942f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c4d1ea;max-width:52ch;margin-top:16px;font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;border-radius:4px 22px;padding:10px 26px;font-weight:700;border:1px solid var(--gold);background:linear-gradient(110deg,#c8942f,#f0cf7f,#c8942f);color:var(--deep)}
+.btn.ghost{background:none;color:#fff}
+#globe{width:100%;max-width:520px;aspect-ratio:1;display:block;margin:auto;touch-action:pan-y;cursor:grab}
+.hint{text-align:center;font-size:.78rem;color:#8fa2c8}
+.ticker{border-block:1px solid #c8942f66;background:var(--deep);color:var(--gold2);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px;padding:12px 18px;font-size:.88rem}
+.ticker span::before{content:"◆";font-size:.55rem;margin-inline-end:10px;color:var(--gold)}
+section{padding-block:76px}.alt{background:var(--mist)}
+.lead{color:var(--soft);max-width:62ch;margin-top:8px}
+.tower{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;margin-top:38px;align-items:stretch}
+.column{display:flex;flex-direction:column;border:3px solid var(--navy);border-radius:90px 90px 26px 26px;overflow:hidden;padding-top:26px;background:var(--navy);gap:2px}
+.cut{border:0;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px;text-align:start;position:relative;transition:filter .2s,padding .2s}
+.cut small{font-size:.74rem;opacity:.85;direction:ltr;white-space:nowrap}
+.cut b{font-weight:700;font-size:.95rem}
+.cut:hover{filter:brightness(1.2)}.cut[aria-selected=true]{background:linear-gradient(100deg,#c8942f,#f3d58a)!important;color:var(--deep);padding-block:19px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px 40px;padding:32px;display:flex;flex-direction:column;gap:18px;box-shadow:0 24px 50px -35px #0a1f4a88}
+.panel h3{font-size:1.7rem;color:var(--navy)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
+dl div{border-top:2px solid var(--gold);padding-top:8px}dt{font-size:.78rem;color:var(--soft)}dd{margin:0;font-weight:700}
+.panel .btn{align-self:flex-start;margin-top:auto}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:34px;border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:28px 10px;border-bottom:1px solid var(--line)}
+.svc svg{width:46px;height:46px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:1.15rem;color:var(--navy)}.svc p{color:var(--soft);font-size:.94rem}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:50px 8px 0;text-align:center}
+.steps li::before{content:counter(s);position:absolute;top:0;left:calc(50% - 18px);width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-weight:700;z-index:1}
+.steps li::after{content:"";position:absolute;top:17px;inset-inline-start:50%;width:100%;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.steps li:last-child::after{display:none}
+.steps b{display:block;color:var(--navy)}.steps span{font-size:.85rem;color:var(--soft);display:block;line-height:1.8}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:34px}
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;min-width:0}
+.tool h3{color:var(--navy);font-size:1.2rem;margin-bottom:14px}
+label{display:block;font-size:.82rem;color:var(--soft);margin-bottom:2px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;color:var(--ink);min-width:0}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.out{margin-top:18px;background:var(--navy);color:#fff;border-radius:10px;padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.out b{font-size:1.7rem;color:var(--gold2);display:block;font-variant-numeric:tabular-nums;direction:ltr}
+.note{font-size:.78rem;color:var(--soft);margin-top:10px}
+.terms{display:flex;gap:8px;flex-wrap:wrap}.terms button{border:1px solid var(--navy);background:none;color:var(--navy);border-radius:8px;padding:3px 18px;font-weight:700;direction:ltr}
+.terms button[aria-pressed=true]{background:var(--navy);color:var(--gold2)}
+.legs{margin-top:18px;display:grid;gap:7px}
+.leg{display:flex;justify-content:space-between;gap:8px;padding:5px 12px;border-radius:6px;font-size:.87rem;background:var(--mist)}
+.leg.s{background:linear-gradient(90deg,#f3d58a,#e5bd62);color:var(--deep)}.leg.b{background:var(--navy);color:#fff}
+.rfq{background:linear-gradient(150deg,var(--navy),var(--deep));color:#fff}.rfq h2{color:#fff}.rfq .lead,.rfq label,.rfq .note{color:#b9c8e6}
+.rfqgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:36px;margin-top:32px}
+.rfq form{display:grid;gap:14px;align-content:start}
+#preview{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;background:#ffffff10;border:1px dashed var(--gold);border-radius:12px;padding:18px;font-size:.9rem;min-height:190px;margin:0;font-family:inherit}
+footer{padding-block:44px;text-align:center;color:var(--soft);font-size:.88rem}
+.contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;margin-block:20px}
+@media(max-width:920px){
+.hero .wrap,.tower,.rfqgrid,.tools{grid-template-columns:minmax(0,1fr)}
+.burger{display:block}nav{display:none;position:absolute;top:72px;inset-inline:0;background:var(--paper);flex-direction:column;padding:14px 22px 20px;border-bottom:3px solid var(--gold);margin:0}
+nav.open{display:flex}.lang{margin-inline-start:auto}
+.steps{grid-template-columns:minmax(0,1fr);gap:20px}
+.steps li{text-align:start;padding:0;padding-inline-start:54px;min-height:44px}
+.steps li::before{left:auto;inset-inline-start:0}
+.steps li::after{top:36px;inset-inline-start:17px;width:3px;height:calc(100% - 14px)}}
+@media(max-width:600px){.services,.row{grid-template-columns:minmax(0,1fr)}.panel{padding:22px}section{padding-block:54px}.brand img{height:44px}.brand b{font-size:1.15rem}.bar{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="root" lang="en" dir="ltr">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.webp" alt=""><span><b>Whitmore</b><small>TRADING</small></span></a>
+<nav id="nav"><a href="#products" data-t="n1"></a><a href="#services" data-t="n2"></a><a href="#process" data-t="n3"></a><a href="#tools" data-t="n4"></a><a href="#rfq" data-t="n5"></a></nav>
+<button class="lang" id="lang">فا</button><button class="burger" id="burger" aria-label="menu" aria-expanded="false">☰</button>
+</div></header>
+<div class="hero" id="top"><div class="wrap">
+<div><h1><span data-t="h1a"></span><br><span class="gold" data-t="h1b"></span></h1><p data-t="hp"></p>
+<div class="cta"><a class="btn" href="#rfq" data-t="c1"></a><a class="btn ghost" href="#products" data-t="c2"></a></div></div>
+<div><canvas id="globe" role="img" aria-label="Globe with illustrative trade routes"></canvas><div class="hint" data-t="hint"></div></div>
+</div></div>
+<div class="ticker" id="ticker"></div>
+<section id="products" class="alt"><div class="wrap"><h2 data-t="pt"></h2><p class="lead" data-t="pl"></p>
+<div class="tower"><div class="column" id="column" role="tablist"></div><div class="panel" id="panel" role="tabpanel" aria-live="polite"></div></div></div></section>
+<section id="services"><div class="wrap"><h2 data-t="st"></h2><div class="services" id="svcs"></div></div></section>
+<section id="process" class="alt"><div class="wrap"><h2 data-t="rt"></h2><p class="lead" data-t="rl"></p><ol class="steps" id="steps"></ol></div></section>
+<section id="tools"><div class="wrap"><h2 data-t="tt"></h2><p class="lead" data-t="tl"></p>
+<div class="tools">
+<div class="tool alt"><h3 data-t="k1"></h3><div class="row"><div><label for="mt" data-t="k2"></label><input id="mt" type="number" min="0" value="10000" dir="ltr"></div><div><label for="prod" data-t="k3"></label><select id="prod"></select></div></div>
+<div style="margin-top:12px"><label for="den" data-t="k4"></label><input id="den" type="number" min="300" max="1100" dir="ltr"></div>
+<div class="out"><div><span data-t="k5"></span><b id="bbl"></b></div><div><span data-t="k6"></span><b id="m3"></b></div></div><p class="note" data-t="k7"></p></div>
+<div class="tool alt"><h3 data-t="i1"></h3><div class="terms" id="terms"></div><div class="legs" id="legs"></div><p class="note" id="inote"></p></div>
+</div></div></section>
+<section id="rfq" class="rfq"><div class="wrap"><h2 data-t="ft"></h2><p class="lead" data-t="fl"></p>
+<div class="rfqgrid"><form id="form">
+<div class="row"><div><label for="f1" data-t="f1"></label><input id="f1"></div><div><label for="f2" data-t="f2"></label><input id="f2" type="email" dir="ltr"></div></div>
+<div class="row"><div><label for="f3" data-t="f3"></label><select id="f3"></select></div><div><label for="f4" data-t="f4"></label><input id="f4" type="number" min="0" dir="ltr"></div></div>
+<div class="row"><div><label for="f5" data-t="f5"></label><select id="f5"><option>FOB</option><option>CFR</option><option>CIF</option><option>DAP</option></select></div><div><label for="f6" data-t="f6"></label><input id="f6"></div></div>
+<div><label for="f7" data-t="f7"></label><textarea id="f7" rows="3"></textarea></div></form>
+<div><pre id="preview"></pre><div class="cta"><button class="btn" id="copy" type="button"></button></div><p class="note" id="status" role="status" data-t="fn"></p></div></div></div></section>
+<footer><div class="wrap"><a class="brand" href="#top" style="justify-content:center"><img src="mark.webp" alt=""><span><b>Whitmore</b><small>TRADING</small></span></a><p>OIL &amp; GAS • ENERGY • COMMODITIES</p>
+<div class="contacts"><span><span data-t="e"></span>: <bdi>info@example.com</bdi></span><span><span data-t="ph"></span>: <bdi dir="ltr">+00 000 000 0000</bdi></span><span data-t="ad"></span></div>
+<div>© 2026 Whitmore Trading</div></div></footer>
+</div>
+<script>
+const T={
+n1:["فرآورده‌ها","Products"],n2:["خدمات","Services"],n3:["روند معامله","Deal process"],n4:["ابزارها","Tools"],n5:["درخواست قیمت","Request a quote"],
+h1a:["از پالایشگاه","From refinery"],h1b:["تا بندر مقصد","to destination port"],
+hp:["Whitmore Trading در تجارت نفت و گاز، انرژی و کالاهای پایه فعالیت می‌کند؛ از تأمین محموله تا بازرسی، حمل و اسناد.","Whitmore Trading works in oil and gas, energy and commodities, from sourcing a cargo to inspection, shipping and documents."],
+c1:["درخواست قیمت","Request a quote"],c2:["مشاهده فرآورده‌ها","Explore products"],hint:["کره را بکشید و بچرخانید. مسیرها نمایشی‌اند.","Drag to rotate. Routes are illustrative."],
+pt:["برج تقطیر فرآورده‌ها","The product column"],pl:["مانند برج پالایشگاه، سبک‌ترین برش‌ها بالا و سنگین‌ترین‌ها پایین هستند. روی هر طبقه بزنید.","As in a refinery tower, the lightest cuts sit on top and the heaviest at the bottom. Select a tray."],
+range:["محدوده تقریبی جوش","Approx. boiling range"],use:["کاربرد اصلی","Main use"],ship:["شیوه حمل","Typical shipping"],spec:["شاخص‌های کیفی","Key specs"],ask:["استعلام این محصول","Quote this product"],
+st:["خدمات ما","What we do"],rt:["مسیر یک معامله","How a deal moves"],rl:["شش مرحله، با مدارک روشن در هر گام.","Six stages, with clear paperwork at each one."],
+tt:["ابزارهای معامله‌گر","Trader’s toolkit"],tl:["تبدیل تناژ به بشکه و مقایسه سریع قواعد تحویل.","Convert tonnage to barrels and compare delivery terms."],
+k1:["مبدل تن به بشکه","Tonnes to barrels"],k2:["وزن (تن متریک)","Weight (metric tonnes)"],k3:["محصول","Product"],k4:["چگالی (kg/m³)","Density (kg/m³)"],k5:["بشکه","Barrels"],k6:["مترمکعب","Cubic metres"],k7:["چگالی‌ها نمونه‌اند. برای قرارداد از عدد گواهی آنالیز و دمای مرجع استفاده کنید.","Densities are typical values. For contracts use the certificate of analysis figure and reference temperature."],
+i1:["اینکوترمز: چه کسی چه هزینه‌ای می‌دهد؟","Incoterms: who pays for what?"],
+ft:["درخواست قیمت","Request for quotation"],fl:["مشخصات را وارد کنید تا متن استعلام آماده شود.","Fill in the details and your enquiry text is built for you."],
+f1:["نام / شرکت","Name / company"],f2:["ایمیل","Email"],f3:["محصول","Product"],f4:["مقدار (تن متریک)","Quantity (MT)"],f5:["شرط تحویل","Delivery term"],f6:["بندر مقصد / بارگیری","Named port"],f7:["توضیحات","Notes"],
+fn:["این فرم چیزی ارسال نمی‌کند. متن را کپی و برای ما ایمیل کنید.","This form does not send anything. Copy the text and email it to us."],
+copy:["کپی متن استعلام","Copy enquiry text"],copied:["کپی شد. اکنون آن را در ایمیل خود بچسبانید.","Copied. Paste it into your email."],sel:["متن انتخاب شد. آن را دستی کپی کنید.","Text selected. Copy it manually."],
+e:["ایمیل (نمونه)","Email (sample)"],ph:["تلفن (نمونه)","Phone (sample)"],ad:["نشانی دفتر: تکمیل شود","Office address: to be added"]};
+const P=[
+{n:["گاز طبیعی و LNG","Natural gas & LNG"],r:"≈ −162 °C",d:450,c:"#4d8fd1",u:["نیروگاه، صنعت، خوراک پتروشیمی","Power, industry, petrochemical feed"],s:["کشتی LNG یا خط لوله","LNG carrier or pipeline"],q:["ارزش حرارتی، متان","Calorific value, methane"]},
+{n:["گاز مایع LPG","LPG"],r:"−42 to 0 °C",d:550,c:"#3a7cc0",u:["سوخت خانگی و پتروشیمی","Cooking fuel, petrochemicals"],s:["تانکر تحت فشار یا سرمایشی","Pressurised or refrigerated tanker"],q:["نسبت پروپان/بوتان، گوگرد","Propane/butane ratio, sulphur"]},
+{n:["نفتا","Naphtha"],r:"30–180 °C",d:710,c:"#2d6bae",u:["خوراک کراکر و ریفرمر","Cracker and reformer feed"],s:["تانکر فرآورده","Product tanker"],q:["پارافین، N+A، گوگرد","Paraffins, N+A, sulphur"]},
+{n:["بنزین","Gasoline"],r:"35–200 °C",d:745,c:"#245c9c",u:["سوخت خودرو","Motor fuel"],s:["تانکر دریایی یا جاده‌ای","Marine or road tanker"],q:["اکتان RON، فشار بخار","RON, vapour pressure"]},
+{n:["سوخت جت و نفت سفید","Jet fuel & kerosene"],r:"150–250 °C",d:800,c:"#1c4d89",u:["هوانوردی و گرمایش","Aviation and heating"],s:["تانکر اختصاصی تمیز","Dedicated clean tanker"],q:["نقطه انجماد، نقطه اشتعال","Freeze point, flash point"]},
+{n:["گازوئیل","Diesel / gasoil"],r:"180–360 °C",d:840,c:"#163f75",u:["حمل‌ونقل، ماشین‌آلات، ژنراتور","Transport, machinery, generators"],s:["تانکر دریایی یا ریلی","Marine or rail tanker"],q:["ستان، گوگرد (مثلاً 10ppm)","Cetane, sulphur (e.g. 10 ppm)"]},
+{n:["نفت کوره","Fuel oil"],r:"> 350 °C",d:980,c:"#103161",u:["سوخت کشتی و صنایع","Bunker and industrial fuel"],s:["تانکر گرمکن‌دار","Heated tanker"],q:["ویسکوزیته، گوگرد","Viscosity, sulphur"]},
+{n:["قیر","Bitumen"],r:"> 500 °C",d:1030,c:"#0b2249",u:["راه‌سازی و عایق","Paving and waterproofing"],s:["بشکه، بیتوتینر یا فله","Drums, bitutainers or bulk"],q:["درجه نفوذ، نقطه نرمی","Penetration, softening point"]}];
+const S=[
+[["تأمین و خرید","Sourcing"],["یافتن محموله متناسب با مشخصات فنی، حجم و زمان تحویل شما.","Finding cargoes that match your specification, volume and delivery window."],'<path d="M24 5C16 16 12 22 12 29a12 12 0 0 0 24 0c0-7-4-13-12-24z"/><path d="M18 30a6 6 0 0 0 6 6"/>'],
+[["حمل و لجستیک","Shipping & logistics"],["هماهنگی تانکر، ریل، جاده و انبارش تا مقصد.","Arranging tanker, rail, road and storage through to destination."],'<path d="M6 30h36l-5 9H11zM12 30v-8h18v8M30 30V14h7v16M5 44q5-4 10 0t10 0 10 0 10 0"/>'],
+[["بازرسی و کیفیت","Inspection & quality"],["هماهنگی بازرس مستقل برای کمیت و کیفیت در بارگیری و تخلیه.","Coordinating independent quantity and quality inspection at load and discharge."],'<circle cx="21" cy="21" r="13"/><path d="M31 31l11 11M15 21l5 5 8-9"/>'],
+[["اسناد و تطبیق","Documents & compliance"],["احراز هویت طرف‌ها، غربالگری تحریم و تنظیم اسناد حمل و پرداخت.","Counterparty checks, sanctions screening, shipping and payment documents."],'<path d="M12 5h18l8 8v30H12zM30 5v9h8M18 24h14M18 31h14M18 38h8"/>']];
+const R=[[["استعلام","Enquiry"],["محصول، حجم، بندر","Product, volume, port"]],[["احراز هویت","KYC"],["بررسی طرف معامله","Counterparty checks"]],[["پیشنهاد","Offer"],["قیمت و شرایط","Price and terms"]],[["قرارداد","Contract"],["SPA و ابزار پرداخت","SPA and payment instrument"]],[["بازرسی و بارگیری","Inspect & load"],["گواهی کمیت و کیفیت","Quantity and quality certificates"]],[["تحویل","Delivery"],["بارنامه و تسویه","Bill of lading, settlement"]]];
+const L=[["بارگیری روی کشتی در مبدأ","Loading on board at origin"],["کرایه حمل دریایی","Main ocean freight"],["بیمه محموله","Cargo insurance"],["ریسک حین سفر","Risk during voyage"],["رساندن به مقصد پیش از تخلیه","Arrival, ready for unloading"]];
+const I={FOB:["s","b","b","b","b"],CFR:["s","s","b","b","b"],CIF:["s","s","s","b","b"],DAP:["s","s","n","s","s"]};
+const IN={FOB:["ریسک با قرار گرفتن کالا روی کشتی به خریدار منتقل می‌شود.","Risk passes to the buyer once goods are on board."],CFR:["فروشنده کرایه می‌دهد، اما ریسک از بندر مبدأ با خریدار است.","Seller pays freight, but risk is the buyer’s from the origin port."],CIF:["مانند CFR، به‌علاوه بیمه‌ای که فروشنده تهیه می‌کند.","As CFR, plus insurance arranged by the seller."],DAP:["فروشنده تا محل مقصد مسئول است. بیمه الزام قراردادی ندارد.","Seller is responsible to the named place. Insurance is not obligatory."]};
+const $=id=>document.getElementById(id);let l=1,cur=5,term="FOB";
+function panel(){const p=P[cur];$("panel").innerHTML=`<h3>${p.n[l]}</h3><dl>${[["range",`<bdi dir="ltr">${p.r}</bdi>`],["use",p.u[l]],["ship",p.s[l]],["spec",p.q[l]]].map(a=>`<div><dt>${T[a[0]][l]}</dt><dd>${a[1]}</dd></div>`).join("")}</dl><a class="btn" href="#rfq" id="ask">${T.ask[l]}</a>`;
+$("ask").onclick=()=>{$("f3").value=cur;prev()};
+[...$("column").children].forEach((b,i)=>b.setAttribute("aria-selected",i==cur))}
+function inc(){[...$("terms").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent==term));
+$("legs").innerHTML=L.map((x,i)=>{const w=I[term][i];return `<div class="leg ${w=="n"?"":w}"><span>${x[l]}</span><b>${w=="s"?["فروشنده","Seller"][l]:w=="b"?["خریدار","Buyer"][l]:["اختیاری","Optional"][l]}</b></div>`}).join("");$("inote").textContent=IN[term][l]}
+function conv(){const t=+$("mt").value,d=+$("den").value;const v=d>0&&t>=0?t*1000/d:0;const f=n=>n.toLocaleString("en-US",{maximumFractionDigits:0});$("m3").textContent=f(v);$("bbl").textContent=f(v*6.28981)}
+function prev(){const g=i=>$("f"+i).value.trim()||"—";$("preview").textContent=[["درخواست قیمت — Whitmore Trading","RFQ — Whitmore Trading"][l],"",`${T.f1[l]}: ${g(1)}`,`${T.f2[l]}: ${g(2)}`,`${T.f3[l]}: ${P[$("f3").value||0].n[l]}`,`${T.f4[l]}: ${g(4)}`,`${T.f5[l]}: ${$("f5").value}`,`${T.f6[l]}: ${g(6)}`,`${T.f7[l]}: ${g(7)}`].join("\n")}
+function render(){const r=$("root");r.lang=l?"en":"fa";r.dir=l?"ltr":"rtl";$("lang").textContent=l?"فا":"EN";
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t][l]);
+$("ticker").innerHTML=P.map(p=>`<span>${p.n[l]}</span>`).join("");
+$("column").innerHTML="";P.forEach((p,i)=>{const b=document.createElement("button");b.className="cut";b.role="tab";b.style.background=p.c;b.innerHTML=`<b>${p.n[l]}</b><small>${p.r}</small>`;b.onclick=()=>{cur=i;panel()};$("column").append(b)});
+$("svcs").innerHTML=S.map(s=>`<div class="svc"><svg viewBox="0 0 48 48" aria-hidden="true">${s[2]}</svg><div><h3>${s[0][l]}</h3><p>${s[1][l]}</p></div></div>`).join("");
+$("steps").innerHTML=R.map(s=>`<li><b>${s[0][l]}</b><span>${s[1][l]}</span></li>`).join("");
+for(const id of["prod","f3"]){const s=$(id),v=s.value;s.innerHTML=P.map((p,i)=>id=="prod"&&i==0?"":`<option value="${i}">${p.n[l]}</option>`).join("");s.value=v||5}
+$("copy").textContent=T.copy[l];panel();inc();conv();prev()}
+Object.keys(I).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>{term=k;inc()};$("terms").append(b)});
+$("lang").onclick=()=>{l=1-l;render()};
+$("burger").onclick=()=>$("burger").setAttribute("aria-expanded",$("nav").classList.toggle("open"));
+$("nav").onclick=()=>$("nav").classList.remove("open");
+$("prod").onchange=()=>{$("den").value=P[$("prod").value].d;conv()};
+$("mt").oninput=$("den").oninput=conv;
+$("form").oninput=prev;$("form").onsubmit=e=>e.preventDefault();
+$("copy").onclick=()=>{const fail=()=>{getSelection().selectAllChildren($("preview"));$("status").textContent=T.sel[l]};
+try{navigator.clipboard.writeText($("preview").textContent).then(()=>$("status").textContent=T.copied[l],fail)}catch(e){fail()}};
+render();$("den").value=P[5].d;conv();
+/* dotted globe */
+const land=[
+[-17,15,-16,24,-9,32,-5,36,10,37,19,30,32,31,34,28,43,12,51,12,40,-3,40,-15,32,-29,20,-35,12,-17,9,4,-8,4],
+[44,-12,50,-16,47,-25,44,-22],
+[-9,37,-9,43,-1,44,-5,48,8,54,8,57,11,55,20,55,30,60,22,60,18,56,11,59,5,58,5,62,15,69,28,71,45,68,70,73,105,77,140,72,180,68,170,60,162,56,156,51,155,59,140,54,135,43,127,35,121,39,122,30,110,20,109,12,105,9,100,13,104,1,98,8,95,16,90,22,80,13,77,8,72,20,67,25,57,25,48,30,56,24,60,22,52,17,44,13,39,21,35,28,36,36,27,37,26,40,23,38,19,42,13,45,18,40,15,38,10,44,3,43,-2,37],
+[-5,50,1,51,0,54,-5,58,-6,55,-3,53],[130,31,141,36,142,45,136,36],
+[95,5,106,-6,98,0],[106,-7,115,-8,105,-6],[109,1,117,7,118,0,115,-4,110,-3],[132,-1,141,-3,150,-10,138,-8],
+[114,-22,122,-18,130,-12,137,-12,142,-11,146,-19,153,-26,150,-37,140,-38,131,-32,115,-34],
+[-168,66,-156,71,-128,70,-95,72,-80,73,-62,60,-55,52,-66,45,-70,42,-76,35,-81,25,-84,30,-97,28,-97,20,-87,21,-84,15,-78,8,-86,13,-105,20,-110,23,-117,32,-124,40,-124,48,-135,58,-150,61,-165,55],
+[-54,60,-42,60,-20,70,-20,82,-60,82,-72,78],
+[-78,8,-62,11,-50,0,-35,-6,-39,-16,-48,-26,-58,-39,-65,-42,-68,-55,-75,-50,-71,-30,-70,-18,-81,-5]];
+function inside(x,y,p){let c=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){if((p[i+1]>y)!=(p[j+1]>y)&&x<(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])+p[i])c=!c}return c}
+const rad=Math.PI/180,vec=(lo,la)=>[Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad),Math.cos(la*rad)*Math.cos(lo*rad)];
+const dots=[];for(let la=-56;la<=80;la+=2.4){const st=2.4/Math.cos(la*rad);for(let lo=-180;lo<180;lo+=st)if(land.some(p=>inside(lo,la,p)))dots.push(vec(lo,la))}
+const ports=[[52,27],[4,52],[104,1],[73,19],[122,31],[40,-4]];
+const arcs=ports.slice(1).map(p=>{const a=vec(...ports[0]),b=vec(...p),w=Math.acos(a.reduce((s,v,i)=>s+v*b[i],0));return Array.from({length:61},(_,i)=>{const t=i/60,h=1+Math.sin(Math.PI*t)*w*.17;return a.map((v,k)=>(v*Math.sin((1-t)*w)+b[k]*Math.sin(t*w))/Math.sin(w)*h)})});
+const cv=$("globe"),x=cv.getContext("2d");let rot=-55*rad,drag=null,time=0,seen=true;
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function draw(){const s=cv.clientWidth,d=Math.min(devicePixelRatio||1,2);if(cv.width!=Math.round(s*d)){cv.width=cv.height=Math.round(s*d)}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,s,s);
+const c=s/2,R0=s*.37,tl=20*rad,pr=v=>{const X=v[0]*Math.cos(rot)+v[2]*Math.sin(rot),Z=-v[0]*Math.sin(rot)+v[2]*Math.cos(rot),Y=v[1]*Math.cos(tl)-Z*Math.sin(tl),z=v[1]*Math.sin(tl)+Z*Math.cos(tl);return[c+X*R0,c-Y*R0,z,Math.hypot(X,Y)]};
+const ring=(front)=>{x.save();x.translate(c,c);x.rotate(-.42);const g=x.createLinearGradient(-s/2,0,s/2,0);g.addColorStop(0,"#8f641c");g.addColorStop(.35,"#ffe8a8");g.addColorStop(.7,"#c8942f");g.addColorStop(1,"#c8942f22");x.strokeStyle=g;x.lineWidth=front?s*.016:s*.004;x.beginPath();x.ellipse(0,0,s*.475,s*.15,0,front?0:Math.PI,front?Math.PI:2*Math.PI);x.stroke();x.restore()};
+ring(false);
+let g=x.createRadialGradient(c-R0*.4,c-R0*.45,R0*.05,c,c,R0);g.addColorStop(0,"#2d74c4");g.addColorStop(.55,"#113d7e");g.addColorStop(1,"#071a40");x.fillStyle=g;x.beginPath();x.arc(c,c,R0,0,7);x.fill();
+for(const v of dots){const q=pr(v);if(q[2]>0){x.fillStyle=`rgba(236,242,255,${.2+q[2]*.75})`;x.beginPath();x.arc(q[0],q[1],s*.0048*(.5+q[2]*.5),0,7);x.fill()}}
+arcs.forEach((a,k)=>{const q=a.map(pr),vis=p=>p[2]>0||p[3]>1;x.strokeStyle="#f3d58acc";x.lineWidth=1.4;x.beginPath();q.forEach((p,i)=>{i&&vis(p)&&vis(q[i-1])?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke();
+const m=q[Math.floor(((time*.18+k*.21)%1)*60)];if(vis(m)){x.fillStyle="#fff3cc";x.shadowColor="#f3d58a";x.shadowBlur=12;x.beginPath();x.arc(m[0],m[1],3.2,0,7);x.fill();x.shadowBlur=0}});
+ports.forEach(p=>{const q=pr(vec(...p));if(q[2]>0){x.fillStyle="#f3d58a";x.beginPath();x.arc(q[0],q[1],4,0,7);x.fill()}});
+ring(true)}
+let last=0;function loop(n){const dt=Math.min((n-last)/1000,.05);last=n;if(seen){if(!drag&&!still){time+=dt;rot=-55*rad+Math.sin(time*.22)*.9}draw()}requestAnimationFrame(loop)}
+let off=0;cv.onpointerdown=e=>{drag={x:e.clientX,r:rot};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(drag)rot=drag.r+(e.clientX-drag.x)/150};
+cv.onpointerup=cv.onpointercancel=()=>{if(drag){const a=Math.asin(Math.max(-1,Math.min(1,(rot+55*rad)/.9)));time=a/.22;drag=null}};
+if(window.IntersectionObserver)new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+draw();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
