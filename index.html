@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Whitmore Trading</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <style>
 /* layout: light brand header, deep-sea hero with live globe, distillation column as product navigator, tools, RFQ */
 :root{color-scheme:light;--navy:#0a1f4a;--deep:#050f29;--blue:#14508f;--gold:#c8942f;--gold2:#f3d58a;--paper:#fff;--mist:#eef2f8;--ink:#14213d;--soft:#53617f;--line:#d8dfeb;
---fa:'Vazirmatn',Tahoma,sans-serif;--en:'Source Serif 4',Georgia,serif}
+--fa:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--en:'Source Serif 4',Georgia,serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fa);font-size:16px;line-height:1.9}
 img{max-width:100%}
@@ -25,7 +25,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .brand b{font-family:var(--en);font-size:1.45rem;color:var(--navy);display:block;line-height:1}
 .brand small{display:block;font-size:.68rem;letter-spacing:.38em;color:var(--gold);line-height:1.6}
 nav{display:flex;gap:22px;margin-inline-start:auto;font-size:.93rem;font-weight:500}nav a:hover{color:var(--gold)}
-.lang{border:1px solid var(--navy);background:none;color:var(--navy);border-radius:99px;padding:2px 14px;font-size:.85rem}
+
 .burger{display:none;border:0;background:none;font-size:1.5rem;color:var(--navy);padding:0 4px}
 .hero{background:radial-gradient(90% 120% at 20% 20%,#123a78,var(--navy) 40%,var(--deep));color:#fff;overflow:hidden;position:relative}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-block:56px}
@@ -86,7 +86,7 @@ footer{padding-block:44px;text-align:center;color:var(--soft);font-size:.88rem}
 @media(max-width:920px){
 .hero .wrap,.tower,.rfqgrid,.tools{grid-template-columns:minmax(0,1fr)}
 .burger{display:block}nav{display:none;position:absolute;top:72px;inset-inline:0;background:var(--paper);flex-direction:column;padding:14px 22px 20px;border-bottom:3px solid var(--gold);margin:0}
-nav.open{display:flex}.lang{margin-inline-start:auto}
+nav.open{display:flex}
 .steps{grid-template-columns:minmax(0,1fr);gap:20px}
 .steps li{text-align:start;padding:0;padding-inline-start:54px;min-height:44px}
 .steps li::before{left:auto;inset-inline-start:0}
@@ -100,7 +100,7 @@ nav.open{display:flex}.lang{margin-inline-start:auto}
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="mark.webp" alt=""><span><b>Whitmore</b><small>TRADING</small></span></a>
 <nav id="nav"><a href="#products" data-t="n1"></a><a href="#services" data-t="n2"></a><a href="#process" data-t="n3"></a><a href="#tools" data-t="n4"></a><a href="#rfq" data-t="n5"></a></nav>
-<button class="lang" id="lang">فا</button><button class="burger" id="burger" aria-label="menu" aria-expanded="false">☰</button>
+<button class="burger" id="burger" aria-label="menu" aria-expanded="false">☰</button>
 </div></header>
 <div class="hero" id="top"><div class="wrap">
 <div><h1><span data-t="h1a"></span><br><span class="gold" data-t="h1b"></span></h1><p data-t="hp"></p>
@@ -132,48 +132,48 @@ nav.open{display:flex}.lang{margin-inline-start:auto}
 </div>
 <script>
 const T={
-n1:["فرآورده‌ها","Products"],n2:["خدمات","Services"],n3:["روند معامله","Deal process"],n4:["ابزارها","Tools"],n5:["درخواست قیمت","Request a quote"],
-h1a:["از پالایشگاه","From refinery"],h1b:["تا بندر مقصد","to destination port"],
-hp:["Whitmore Trading در تجارت نفت و گاز، انرژی و کالاهای پایه فعالیت می‌کند؛ از تأمین محموله تا بازرسی، حمل و اسناد.","Whitmore Trading works in oil and gas, energy and commodities, from sourcing a cargo to inspection, shipping and documents."],
-c1:["درخواست قیمت","Request a quote"],c2:["مشاهده فرآورده‌ها","Explore products"],hint:["کره را بکشید و بچرخانید. مسیرها نمایشی‌اند.","Drag to rotate. Routes are illustrative."],
-pt:["برج تقطیر فرآورده‌ها","The product column"],pl:["مانند برج پالایشگاه، سبک‌ترین برش‌ها بالا و سنگین‌ترین‌ها پایین هستند. روی هر طبقه بزنید.","As in a refinery tower, the lightest cuts sit on top and the heaviest at the bottom. Select a tray."],
-range:["محدوده تقریبی جوش","Approx. boiling range"],use:["کاربرد اصلی","Main use"],ship:["شیوه حمل","Typical shipping"],spec:["شاخص‌های کیفی","Key specs"],ask:["استعلام این محصول","Quote this product"],
-st:["خدمات ما","What we do"],rt:["مسیر یک معامله","How a deal moves"],rl:["شش مرحله، با مدارک روشن در هر گام.","Six stages, with clear paperwork at each one."],
-tt:["ابزارهای معامله‌گر","Trader’s toolkit"],tl:["تبدیل تناژ به بشکه و مقایسه سریع قواعد تحویل.","Convert tonnage to barrels and compare delivery terms."],
-k1:["مبدل تن به بشکه","Tonnes to barrels"],k2:["وزن (تن متریک)","Weight (metric tonnes)"],k3:["محصول","Product"],k4:["چگالی (kg/m³)","Density (kg/m³)"],k5:["بشکه","Barrels"],k6:["مترمکعب","Cubic metres"],k7:["چگالی‌ها نمونه‌اند. برای قرارداد از عدد گواهی آنالیز و دمای مرجع استفاده کنید.","Densities are typical values. For contracts use the certificate of analysis figure and reference temperature."],
-i1:["اینکوترمز: چه کسی چه هزینه‌ای می‌دهد؟","Incoterms: who pays for what?"],
-ft:["درخواست قیمت","Request for quotation"],fl:["مشخصات را وارد کنید تا متن استعلام آماده شود.","Fill in the details and your enquiry text is built for you."],
-f1:["نام / شرکت","Name / company"],f2:["ایمیل","Email"],f3:["محصول","Product"],f4:["مقدار (تن متریک)","Quantity (MT)"],f5:["شرط تحویل","Delivery term"],f6:["بندر مقصد / بارگیری","Named port"],f7:["توضیحات","Notes"],
-fn:["این فرم چیزی ارسال نمی‌کند. متن را کپی و برای ما ایمیل کنید.","This form does not send anything. Copy the text and email it to us."],
-copy:["کپی متن استعلام","Copy enquiry text"],copied:["کپی شد. اکنون آن را در ایمیل خود بچسبانید.","Copied. Paste it into your email."],sel:["متن انتخاب شد. آن را دستی کپی کنید.","Text selected. Copy it manually."],
-e:["ایمیل (نمونه)","Email (sample)"],ph:["تلفن (نمونه)","Phone (sample)"],ad:["نشانی دفتر: تکمیل شود","Office address: to be added"]};
+n1:["Products"],n2:["Services"],n3:["Deal process"],n4:["Tools"],n5:["Request a quote"],
+h1a:["From refinery"],h1b:["to destination port"],
+hp:["Whitmore Trading works in oil and gas, energy and commodities, from sourcing a cargo to inspection, shipping and documents."],
+c1:["Request a quote"],c2:["Explore products"],hint:["Drag to rotate. Routes are illustrative."],
+pt:["The product column"],pl:["As in a refinery tower, the lightest cuts sit on top and the heaviest at the bottom. Select a tray."],
+range:["Approx. boiling range"],use:["Main use"],ship:["Typical shipping"],spec:["Key specs"],ask:["Quote this product"],
+st:["What we do"],rt:["How a deal moves"],rl:["Six stages, with clear paperwork at each one."],
+tt:["Trader’s toolkit"],tl:["Convert tonnage to barrels and compare delivery terms."],
+k1:["Tonnes to barrels"],k2:["Weight (metric tonnes)"],k3:["Product"],k4:["Density (kg/m³)"],k5:["Barrels"],k6:["Cubic metres"],k7:["Densities are typical values. For contracts use the certificate of analysis figure and reference temperature."],
+i1:["Incoterms: who pays for what?"],
+ft:["Request for quotation"],fl:["Fill in the details and your enquiry text is built for you."],
+f1:["Name / company"],f2:["Email"],f3:["Product"],f4:["Quantity (MT)"],f5:["Delivery term"],f6:["Named port"],f7:["Notes"],
+fn:["This form does not send anything. Copy the text and email it to us."],
+copy:["Copy enquiry text"],copied:["Copied. Paste it into your email."],sel:["Text selected. Copy it manually."],
+e:["Email (sample)"],ph:["Phone (sample)"],ad:["Office address: to be added"]};
 const P=[
-{n:["گاز طبیعی و LNG","Natural gas & LNG"],r:"≈ −162 °C",d:450,c:"#4d8fd1",u:["نیروگاه، صنعت، خوراک پتروشیمی","Power, industry, petrochemical feed"],s:["کشتی LNG یا خط لوله","LNG carrier or pipeline"],q:["ارزش حرارتی، متان","Calorific value, methane"]},
-{n:["گاز مایع LPG","LPG"],r:"−42 to 0 °C",d:550,c:"#3a7cc0",u:["سوخت خانگی و پتروشیمی","Cooking fuel, petrochemicals"],s:["تانکر تحت فشار یا سرمایشی","Pressurised or refrigerated tanker"],q:["نسبت پروپان/بوتان، گوگرد","Propane/butane ratio, sulphur"]},
-{n:["نفتا","Naphtha"],r:"30–180 °C",d:710,c:"#2d6bae",u:["خوراک کراکر و ریفرمر","Cracker and reformer feed"],s:["تانکر فرآورده","Product tanker"],q:["پارافین، N+A، گوگرد","Paraffins, N+A, sulphur"]},
-{n:["بنزین","Gasoline"],r:"35–200 °C",d:745,c:"#245c9c",u:["سوخت خودرو","Motor fuel"],s:["تانکر دریایی یا جاده‌ای","Marine or road tanker"],q:["اکتان RON، فشار بخار","RON, vapour pressure"]},
-{n:["سوخت جت و نفت سفید","Jet fuel & kerosene"],r:"150–250 °C",d:800,c:"#1c4d89",u:["هوانوردی و گرمایش","Aviation and heating"],s:["تانکر اختصاصی تمیز","Dedicated clean tanker"],q:["نقطه انجماد، نقطه اشتعال","Freeze point, flash point"]},
-{n:["گازوئیل","Diesel / gasoil"],r:"180–360 °C",d:840,c:"#163f75",u:["حمل‌ونقل، ماشین‌آلات، ژنراتور","Transport, machinery, generators"],s:["تانکر دریایی یا ریلی","Marine or rail tanker"],q:["ستان، گوگرد (مثلاً 10ppm)","Cetane, sulphur (e.g. 10 ppm)"]},
-{n:["نفت کوره","Fuel oil"],r:"> 350 °C",d:980,c:"#103161",u:["سوخت کشتی و صنایع","Bunker and industrial fuel"],s:["تانکر گرمکن‌دار","Heated tanker"],q:["ویسکوزیته، گوگرد","Viscosity, sulphur"]},
-{n:["قیر","Bitumen"],r:"> 500 °C",d:1030,c:"#0b2249",u:["راه‌سازی و عایق","Paving and waterproofing"],s:["بشکه، بیتوتینر یا فله","Drums, bitutainers or bulk"],q:["درجه نفوذ، نقطه نرمی","Penetration, softening point"]}];
+{n:["Natural gas & LNG"],r:"≈ −162 °C",d:450,c:"#4d8fd1",u:["Power, industry, petrochemical feed"],s:["LNG carrier or pipeline"],q:["Calorific value, methane"]},
+{n:["LPG"],r:"−42 to 0 °C",d:550,c:"#3a7cc0",u:["Cooking fuel, petrochemicals"],s:["Pressurised or refrigerated tanker"],q:["Propane/butane ratio, sulphur"]},
+{n:["Naphtha"],r:"30–180 °C",d:710,c:"#2d6bae",u:["Cracker and reformer feed"],s:["Product tanker"],q:["Paraffins, N+A, sulphur"]},
+{n:["Gasoline"],r:"35–200 °C",d:745,c:"#245c9c",u:["Motor fuel"],s:["Marine or road tanker"],q:["RON, vapour pressure"]},
+{n:["Jet fuel & kerosene"],r:"150–250 °C",d:800,c:"#1c4d89",u:["Aviation and heating"],s:["Dedicated clean tanker"],q:["Freeze point, flash point"]},
+{n:["Diesel / gasoil"],r:"180–360 °C",d:840,c:"#163f75",u:["Transport, machinery, generators"],s:["Marine or rail tanker"],q:["Cetane, sulphur (e.g. 10 ppm)"]},
+{n:["Fuel oil"],r:"> 350 °C",d:980,c:"#103161",u:["Bunker and industrial fuel"],s:["Heated tanker"],q:["Viscosity, sulphur"]},
+{n:["Bitumen"],r:"> 500 °C",d:1030,c:"#0b2249",u:["Paving and waterproofing"],s:["Drums, bitutainers or bulk"],q:["Penetration, softening point"]}];
 const S=[
-[["تأمین و خرید","Sourcing"],["یافتن محموله متناسب با مشخصات فنی، حجم و زمان تحویل شما.","Finding cargoes that match your specification, volume and delivery window."],'<path d="M24 5C16 16 12 22 12 29a12 12 0 0 0 24 0c0-7-4-13-12-24z"/><path d="M18 30a6 6 0 0 0 6 6"/>'],
-[["حمل و لجستیک","Shipping & logistics"],["هماهنگی تانکر، ریل، جاده و انبارش تا مقصد.","Arranging tanker, rail, road and storage through to destination."],'<path d="M6 30h36l-5 9H11zM12 30v-8h18v8M30 30V14h7v16M5 44q5-4 10 0t10 0 10 0 10 0"/>'],
-[["بازرسی و کیفیت","Inspection & quality"],["هماهنگی بازرس مستقل برای کمیت و کیفیت در بارگیری و تخلیه.","Coordinating independent quantity and quality inspection at load and discharge."],'<circle cx="21" cy="21" r="13"/><path d="M31 31l11 11M15 21l5 5 8-9"/>'],
-[["اسناد و تطبیق","Documents & compliance"],["احراز هویت طرف‌ها، غربالگری تحریم و تنظیم اسناد حمل و پرداخت.","Counterparty checks, sanctions screening, shipping and payment documents."],'<path d="M12 5h18l8 8v30H12zM30 5v9h8M18 24h14M18 31h14M18 38h8"/>']];
-const R=[[["استعلام","Enquiry"],["محصول، حجم، بندر","Product, volume, port"]],[["احراز هویت","KYC"],["بررسی طرف معامله","Counterparty checks"]],[["پیشنهاد","Offer"],["قیمت و شرایط","Price and terms"]],[["قرارداد","Contract"],["SPA و ابزار پرداخت","SPA and payment instrument"]],[["بازرسی و بارگیری","Inspect & load"],["گواهی کمیت و کیفیت","Quantity and quality certificates"]],[["تحویل","Delivery"],["بارنامه و تسویه","Bill of lading, settlement"]]];
-const L=[["بارگیری روی کشتی در مبدأ","Loading on board at origin"],["کرایه حمل دریایی","Main ocean freight"],["بیمه محموله","Cargo insurance"],["ریسک حین سفر","Risk during voyage"],["رساندن به مقصد پیش از تخلیه","Arrival, ready for unloading"]];
+[["Sourcing"],["Finding cargoes that match your specification, volume and delivery window."],'<path d="M24 5C16 16 12 22 12 29a12 12 0 0 0 24 0c0-7-4-13-12-24z"/><path d="M18 30a6 6 0 0 0 6 6"/>'],
+[["Shipping & logistics"],["Arranging tanker, rail, road and storage through to destination."],'<path d="M6 30h36l-5 9H11zM12 30v-8h18v8M30 30V14h7v16M5 44q5-4 10 0t10 0 10 0 10 0"/>'],
+[["Inspection & quality"],["Coordinating independent quantity and quality inspection at load and discharge."],'<circle cx="21" cy="21" r="13"/><path d="M31 31l11 11M15 21l5 5 8-9"/>'],
+[["Documents & compliance"],["Counterparty checks, sanctions screening, shipping and payment documents."],'<path d="M12 5h18l8 8v30H12zM30 5v9h8M18 24h14M18 31h14M18 38h8"/>']];
+const R=[[["Enquiry"],["Product, volume, port"]],[["KYC"],["Counterparty checks"]],[["Offer"],["Price and terms"]],[["Contract"],["SPA and payment instrument"]],[["Inspect & load"],["Quantity and quality certificates"]],[["Delivery"],["Bill of lading, settlement"]]];
+const L=[["Loading on board at origin"],["Main ocean freight"],["Cargo insurance"],["Risk during voyage"],["Arrival, ready for unloading"]];
 const I={FOB:["s","b","b","b","b"],CFR:["s","s","b","b","b"],CIF:["s","s","s","b","b"],DAP:["s","s","n","s","s"]};
-const IN={FOB:["ریسک با قرار گرفتن کالا روی کشتی به خریدار منتقل می‌شود.","Risk passes to the buyer once goods are on board."],CFR:["فروشنده کرایه می‌دهد، اما ریسک از بندر مبدأ با خریدار است.","Seller pays freight, but risk is the buyer’s from the origin port."],CIF:["مانند CFR، به‌علاوه بیمه‌ای که فروشنده تهیه می‌کند.","As CFR, plus insurance arranged by the seller."],DAP:["فروشنده تا محل مقصد مسئول است. بیمه الزام قراردادی ندارد.","Seller is responsible to the named place. Insurance is not obligatory."]};
-const $=id=>document.getElementById(id);let l=1,cur=5,term="FOB";
+const IN={FOB:["Risk passes to the buyer once goods are on board."],CFR:["Seller pays freight, but risk is the buyer’s from the origin port."],CIF:["As CFR, plus insurance arranged by the seller."],DAP:["Seller is responsible to the named place. Insurance is not obligatory."]};
+const $=id=>document.getElementById(id);let l=0,cur=5,term="FOB";
 function panel(){const p=P[cur];$("panel").innerHTML=`<h3>${p.n[l]}</h3><dl>${[["range",`<bdi dir="ltr">${p.r}</bdi>`],["use",p.u[l]],["ship",p.s[l]],["spec",p.q[l]]].map(a=>`<div><dt>${T[a[0]][l]}</dt><dd>${a[1]}</dd></div>`).join("")}</dl><a class="btn" href="#rfq" id="ask">${T.ask[l]}</a>`;
 $("ask").onclick=()=>{$("f3").value=cur;prev()};
 [...$("column").children].forEach((b,i)=>b.setAttribute("aria-selected",i==cur))}
 function inc(){[...$("terms").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent==term));
-$("legs").innerHTML=L.map((x,i)=>{const w=I[term][i];return `<div class="leg ${w=="n"?"":w}"><span>${x[l]}</span><b>${w=="s"?["فروشنده","Seller"][l]:w=="b"?["خریدار","Buyer"][l]:["اختیاری","Optional"][l]}</b></div>`}).join("");$("inote").textContent=IN[term][l]}
+$("legs").innerHTML=L.map((x,i)=>{const w=I[term][i];return `<div class="leg ${w=="n"?"":w}"><span>${x[l]}</span><b>${w=="s"?["Seller"][l]:w=="b"?["Buyer"][l]:["Optional"][l]}</b></div>`}).join("");$("inote").textContent=IN[term][l]}
 function conv(){const t=+$("mt").value,d=+$("den").value;const v=d>0&&t>=0?t*1000/d:0;const f=n=>n.toLocaleString("en-US",{maximumFractionDigits:0});$("m3").textContent=f(v);$("bbl").textContent=f(v*6.28981)}
-function prev(){const g=i=>$("f"+i).value.trim()||"—";$("preview").textContent=[["درخواست قیمت — Whitmore Trading","RFQ — Whitmore Trading"][l],"",`${T.f1[l]}: ${g(1)}`,`${T.f2[l]}: ${g(2)}`,`${T.f3[l]}: ${P[$("f3").value||0].n[l]}`,`${T.f4[l]}: ${g(4)}`,`${T.f5[l]}: ${$("f5").value}`,`${T.f6[l]}: ${g(6)}`,`${T.f7[l]}: ${g(7)}`].join("\n")}
-function render(){const r=$("root");r.lang=l?"en":"fa";r.dir=l?"ltr":"rtl";$("lang").textContent=l?"فا":"EN";
+function prev(){const g=i=>$("f"+i).value.trim()||"—";$("preview").textContent=[["RFQ — Whitmore Trading"][l],"",`${T.f1[l]}: ${g(1)}`,`${T.f2[l]}: ${g(2)}`,`${T.f3[l]}: ${P[$("f3").value||0].n[l]}`,`${T.f4[l]}: ${g(4)}`,`${T.f5[l]}: ${$("f5").value}`,`${T.f6[l]}: ${g(6)}`,`${T.f7[l]}: ${g(7)}`].join("\n")}
+function render(){const r=$("root");
 document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t][l]);
 $("ticker").innerHTML=P.map(p=>`<span>${p.n[l]}</span>`).join("");
 $("column").innerHTML="";P.forEach((p,i)=>{const b=document.createElement("button");b.className="cut";b.role="tab";b.style.background=p.c;b.innerHTML=`<b>${p.n[l]}</b><small>${p.r}</small>`;b.onclick=()=>{cur=i;panel()};$("column").append(b)});
@@ -182,7 +182,6 @@ $("steps").innerHTML=R.map(s=>`<li><b>${s[0][l]}</b><span>${s[1][l]}</span></li>
 for(const id of["prod","f3"]){const s=$(id),v=s.value;s.innerHTML=P.map((p,i)=>id=="prod"&&i==0?"":`<option value="${i}">${p.n[l]}</option>`).join("");s.value=v||5}
 $("copy").textContent=T.copy[l];panel();inc();conv();prev()}
 Object.keys(I).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>{term=k;inc()};$("terms").append(b)});
-$("lang").onclick=()=>{l=1-l;render()};
 $("burger").onclick=()=>$("burger").setAttribute("aria-expanded",$("nav").classList.toggle("open"));
 $("nav").onclick=()=>$("nav").classList.remove("open");
 $("prod").onchange=()=>{$("den").value=P[$("prod").value].d;conv()};
